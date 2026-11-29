@@ -1,14 +1,14 @@
-<%- include partials/header.ejs %>
-<%- include partials/main_nav.ejs %>
-
-<main class="container">
-  <h1><%= title %></h1>
-
-  <p>Keep track of your exercises and training sessions.</p>
-
-  <h2>Your workout log</h2>
-  <p>Record the exercise, date, sets, reps, and weight used.
-    Review your workouts and update as needed.</p>
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+<main class="container py-5">
+  <section class="hero">
+    <h1>Workout Tracker</h1>
+    <p>Log your exercises and see how your training changes over time.</p>
+    <a class="btn btn-light" href="/workouts">View workout log</a>
+  </section>
+  <section class="py-4">
+    <h2>Your training history</h2>
+    <p>See the date, sets, reps, and weight for every exercise in your log.</p>
+  </section>
 </main>
-
-<%- include partials/footer.ejs %>
+<%- include('partials/footer') %>

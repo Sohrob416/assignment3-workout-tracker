@@ -1,8 +1,36 @@
+/* styles for the workout tracker layout (use ai to help style). */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f8f7;
+  color: #172b29;
 }
-
-a {
-  color: #00B7FF;
+.navbar.bg-dark { background-color: #142e2b !important; }
+.hero {
+  padding: clamp(2rem, 6vw, 5rem);
+  border-radius: 1rem;
+  background: linear-gradient(130deg, #142e2b, #19765f);
+  color: white;
 }
+.hero h1 { font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 750; }
+.hero p { max-width: 30rem; font-size: 1.15rem; }
+.panel {
+  padding: 1rem;
+  border: 1px solid #dce8e2;
+  border-radius: .75rem;
+  background: white;
+}
+.btn-primary {
+  --bs-btn-bg: #176651;
+  --bs-btn-border-color: #176651;
+  --bs-btn-hover-bg: #104c3c;
+  --bs-btn-hover-border-color: #104c3c;
+}
+footer {
+  margin-top: auto;
+  padding: 1.25rem;
+  text-align: center;
+  border-top: 1px solid #dce8e2;
+}
+footer p { margin: 0; }
