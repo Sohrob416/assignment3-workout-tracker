@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+<main class="container py-5">
+  <h1><%= title %></h1>
+  <% if (error) { %><p role="alert" class="alert alert-danger"><%= error %></p><% } %>
+  <form method="post" action="<%= action %>" class="panel row g-3">
+    <input type="hidden" name="csrf" value="<%= csrf %>">
+    <div class="col-md-8">
+      <label for="exercise" class="form-label">Exercise</label>
+      <input id="exercise" name="exercise" class="form-control" maxlength="100" value="<%= workout.exercise ?? '' %>" required>
+    </div>
+    <div class="col-md-4">
+      <label for="date" class="form-label">Date</label>
+      <input id="date" name="date" type="date" class="form-control" value="<%= workout.date instanceof Date ? workout.date.toISOString().slice(0, 10) : workout.date %>" required>
+    </div>
+    <% for (const [name, label, min, step] of [['sets', 'Sets', 1, 1], ['reps', 'Reps', 1, 1], ['weight', 'Weight (lb)', 0, 0.01]]) { %>
+      <div class="col-md-4">
+        <label for="<%= name %>" class="form-label"><%= label %></label>
+        <input id="<%= name %>" name="<%= name %>" type="number" class="form-control" min="<%= min %>" step="<%= step %>" value="<%= workout[name] ?? '' %>" required>
+      </div>
+    <% } %>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Save workout</button>
+      <a href="/workouts/manage" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</main>
+<%- include('partials/footer') %>

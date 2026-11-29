@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <h1>Manager login</h1>
+      <% if (message.length > 0) { %>
+        <div class="alert alert-danger" role="alert"><%= message %></div>
+      <% } %>
+      <form action="/login" method="post" class="panel">
+        <input type="hidden" name="csrf" value="<%= csrf %>">
+        <fieldset class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" id="username" autocomplete="username" required autofocus>
+        </fieldset>
+        <fieldset class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" id="password" autocomplete="current-password" required>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <a href="/workouts" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>
